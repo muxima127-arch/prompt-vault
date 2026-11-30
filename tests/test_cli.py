@@ -54,7 +54,6 @@ def test_errors_return_1_with_message(db: list[str], capsys: pytest.CaptureFixtu
     assert main([*db, "load-suite", "does-not-exist.json"]) == 1
 
 
-
 def test_invalid_suite_json_file(
     db: list[str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -77,4 +76,3 @@ def test_diff_show_list_review(db: list[str], capsys: pytest.CaptureFixture[str]
     assert "unscored subjective" in capsys.readouterr().out
     assert main([*db, "review", "1", "--score", "4", "--note", "ok"]) == 0
     assert main([*db, "review", "1", "--score", "9"]) == 1
-
