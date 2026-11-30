@@ -1,0 +1,2 @@
+Summarize this support ticket.
+Text: {text}

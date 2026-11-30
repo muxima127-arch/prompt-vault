@@ -1,0 +1,48 @@
+{
+  "suite": "ticket-summaries",
+  "cases": [
+    {
+      "name": "refund-late",
+      "vars": {"text": "Order #4821 arrived three weeks late and I want a refund. The box was also damaged."},
+      "rules": [
+        {"type": "contains", "value": "refund"},
+        {"type": "regex", "pattern": "#\\d{4}"},
+        {"type": "length", "max": 200},
+        {"type": "subjective", "rubric": "Tone is neutral and professional"}
+      ]
+    },
+    {
+      "name": "login-loop",
+      "vars": {"text": "I cannot log in. The password reset email never arrives and I tried three times today with two different addresses."},
+      "rules": [
+        {"type": "contains", "value": "password"},
+        {"type": "json-valid", "keys": ["summary"]},
+        {"type": "subjective", "rubric": "Captures the user's frustration without exaggerating"}
+      ]
+    },
+    {
+      "name": "long-rambling",
+      "vars": {"text": "So last Tuesday I was trying to export my monthly report like I always do and the export button just spins forever and nothing downloads and I refreshed the page maybe ten times and also cleared my cache and tried another browser but the result was exactly the same every single time."},
+      "rules": [
+        {"type": "contains", "value": "export"},
+        {"type": "length", "max": 120}
+      ]
+    },
+    {
+      "name": "tiny-input",
+      "vars": {"text": "Thanks!"},
+      "rules": [
+        {"type": "length", "min": 5},
+        {"type": "json-valid"}
+      ]
+    },
+    {
+      "name": "late-keyword",
+      "vars": {"text": "Hello team, I hope you are doing well today. By the way my invoice INV-2209 shows a double charge."},
+      "rules": [
+        {"type": "contains", "value": "double charge"},
+        {"type": "not-contains", "value": "Sure!"}
+      ]
+    }
+  ]
+}
